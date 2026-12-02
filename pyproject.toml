@@ -51,7 +51,7 @@ docs = [
 
 dev = [
     "pre-commit",
-    "ruff==0.17.5",
+    "ruff==0.17.6",
     "ty",
 ]
 
