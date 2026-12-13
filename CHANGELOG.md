@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- The documentation dependencies moved from the `docs` extra to a `docs` dependency group (Python 3.13 or newer): `uv sync --group docs` instead of `pip install pymcnp[docs]`.
+
 ## [1.1.0] - 2026-11-27
 
 ### Added

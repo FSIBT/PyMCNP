@@ -40,7 +40,7 @@ jobs:
       uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
 
     - name: Installing packages
-      run: uv sync --locked --extra dev --extra docs --extra test
+      run: uv sync --locked --extra dev --extra test
 
     - uses: pyvista/setup-headless-display-action@v5
       if: runner.os == 'Linux'
@@ -72,6 +72,8 @@ jobs:
   docs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      UV_PYTHON: "3.14"  # as on Read the Docs; the docs group needs 3.13 or newer
     steps:
     - uses: actions/checkout@v7
       with:
@@ -81,7 +83,7 @@ jobs:
       uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
 
     - name: Installing packages
-      run: uv sync --locked --extra docs
+      run: uv sync --locked --group docs
 
     - name: Building the documentation
       run: uv run --no-sync python -m sphinx -W --keep-going -b html docs/source docs/build/html

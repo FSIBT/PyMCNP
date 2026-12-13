@@ -43,12 +43,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-docs = [
-    "myst_parser",
-    "Sphinx",
-    "sphinx_rtd_theme",
-]
-
 dev = [
     "pre-commit",
     "ruff==0.17.6",
@@ -72,9 +66,21 @@ Changelog = "https://github.com/FSIBT/PyMCNP/blob/main/CHANGELOG.md"
 [project.scripts]
 pymcnp = "pymcnp._cli.main:main"
 
+[dependency-groups]
+docs = [
+    "myst_parser",
+    "Sphinx",
+    "sphinx_rtd_theme",
+]
+
 [tool.uv]
 # only use releases that are at least a week old (supply-chain cooldown)
 exclude-newer = "7 days"
+
+# the docs are built with Python 3.14 (CI, Read the Docs): locking the docs group for
+# Python 3.13 and newer only keeps one Sphinx version in uv.lock, so Dependabot can update it
+[tool.uv.dependency-groups]
+docs = { requires-python = ">=3.13" }
 
 [tool.setuptools.packages.find]
 where = ["./src"]

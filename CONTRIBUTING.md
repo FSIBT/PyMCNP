@@ -102,9 +102,11 @@ after a PyMCNP round trip, and check that MCNP accepts both. They take minutes a
 
 Docs are built with Sphinx from `docs/`:
 
-    uv pip install -e .[docs]
+    uv sync --group docs
     cd docs
-    make html
+    uv run make html
+
+The docs group needs Python 3.13 or newer (CI and Read the Docs use 3.14).
 
 CI builds them with `python -m sphinx -W --keep-going -b html docs/source docs/build/html`,
 so any Sphinx warning fails the build.
