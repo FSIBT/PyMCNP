@@ -1,22 +1,24 @@
 version: 2
+
+# one weekly pull request for all ecosystems: each pull request runs the whole
+# CI matrix, and separate ones at the same time queue for runners (macOS above all)
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: "weekly"
+
 updates:
   - package-ecosystem: "uv"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    patterns: ["*"]
+    multi-ecosystem-group: "dependencies"
     # wait a week after a release before proposing it (security updates are not delayed)
     cooldown:
       default-days: 7
-    groups:
-      python-dependencies:
-        patterns: ["*"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    patterns: ["*"]
+    multi-ecosystem-group: "dependencies"
     cooldown:
       default-days: 7
-    groups:
-      github-actions:
-        patterns: ["*"]
