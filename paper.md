@@ -193,7 +193,7 @@ detector development.
 
 # AI Usage Disclosure
 
-Large language models were used in developing versions 0.10.0 to 1.0.0
+Large language models were used in developing versions 0.10.0 to 1.2.0
 through Claude Code (Anthropic, Claude Opus models). They were used to
 review code and documentation, to write and fix code, and to edit this
 paper. The authors directed this work, reviewed, tested, and revised
