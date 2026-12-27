@@ -39,6 +39,7 @@ jobs:
 
     needs:
       - release-build
+      - pypi-publish
 
     permissions:
       contents: write
