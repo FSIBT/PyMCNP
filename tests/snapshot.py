@@ -33,10 +33,11 @@ _FLOAT = re.compile(r'(?<![\w.])[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?(?![
 
 def _norm(text: str) -> str:
     """
-    Rounds every standalone float literal to 12 significant digits.
+    Joins lines wrapped with ``&``, and rounds every standalone float literal to 12 significant digits.
 
     PyMCNP expands shorthand such as ``100log`` or ``8i`` into floats whose last digits come from
-    the platform's libm, so they differ between macOS and glibc. Integers, identifiers and tokens
+    the platform's libm and the CPU, so they differ, e.g., between macOS and glibc, and with their
+    length where a line is wrapped. Integers, identifiers and tokens
     such as ``92235.80c`` (not a whole float) are left untouched.
     """
 
@@ -44,7 +45,7 @@ def _norm(text: str) -> str:
         tok = m.group()
         return format(float(tok), '.12g') if re.search(r'[.eE]', tok) else tok
 
-    return _FLOAT.sub(fix, text)
+    return _FLOAT.sub(fix, re.sub(r' &\n +', ' ', text))
 
 
 def _frame(df: pandas.DataFrame) -> dict:
