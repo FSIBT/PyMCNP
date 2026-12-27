@@ -185,3 +185,11 @@
    :members:
    :inherited-members:
 ```
+
+### `ParenthesizedReals` Class
+
+```{eval-rst}
+.. autoclass:: pymcnp.inp.group.ParenthesizedReals
+   :members:
+   :inherited-members:
+```

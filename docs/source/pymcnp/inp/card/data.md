@@ -1209,3 +1209,27 @@
    :members:
    :inherited-members:
 ```
+
+### `Sd` Class
+
+```{eval-rst}
+.. autoclass:: pymcnp.inp.card.data.Sd
+   :members:
+   :inherited-members:
+```
+
+### `Xs` Class
+
+```{eval-rst}
+.. autoclass:: pymcnp.inp.card.data.Xs
+   :members:
+   :inherited-members:
+```
+
+### `F_3` Class
+
+```{eval-rst}
+.. autoclass:: pymcnp.inp.card.data.F_3
+   :members:
+   :inherited-members:
+```

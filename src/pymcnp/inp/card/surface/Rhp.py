@@ -1,3 +1,5 @@
+__lazy_modules__ = ['numpy']
+
 import math
 import typing
 
@@ -17,6 +19,7 @@ class Rhp(Surface):
     if typing.TYPE_CHECKING:
         prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
         j: literal.Integer
+        n: literal.Integer | typing.Annotated[abc.Terminal, r'']
         keyword: typing.Annotated[abc.Terminal, r'(?:RHP|HEX)']
         vx: literal.Real
         vy: literal.Real
@@ -36,6 +39,7 @@ class Rhp_0(Rhp):
     Attributes:
         prefix: rhp surface card ``prefix`` parameter.
         j: rhp surface card ``j`` parameter.
+        n: rhp surface card ``n`` parameter, the number of a ``TR`` card.
         keyword: rhp surface card ``r'RHP'`` symbol.
         vx: rhp surface card ``vx`` parameter.
         vy: rhp surface card ``vy`` parameter.
@@ -56,6 +60,7 @@ class Rhp_0(Rhp):
 
     prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     j: literal.Integer
+    n: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: typing.Annotated[abc.Terminal, r'(?:RHP|HEX)'] = abc.Terminal[r'(?:RHP|HEX)']('RHP')
     vx: literal.Real
     vy: literal.Real
@@ -83,6 +88,9 @@ class Rhp_0(Rhp):
 
         if not (1 <= self.j <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.j=}')
+
+        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999):
+            raise abc.Error('Invalid value.', f'{self.n=}')
 
     def to_show(self, shapes: abc.Endpoint = _show.pyvista) -> abc.Visualization:
         """
@@ -121,6 +129,7 @@ class Rhp_1(Rhp):
     Attributes:
         prefix: rhp surface card ``prefix`` parameter.
         j: rhp surface card ``j`` parameter.
+        n: rhp surface card ``n`` parameter, the number of a ``TR`` card.
         keyword: rhp surface card ``r'RHP'`` symbol.
         vx: rhp surface card ``vx`` parameter.
         vy: rhp surface card ``vy`` parameter.
@@ -135,6 +144,7 @@ class Rhp_1(Rhp):
 
     prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     j: literal.Integer
+    n: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: typing.Annotated[abc.Terminal, r'(?:RHP|HEX)'] = abc.Terminal[r'(?:RHP|HEX)']('RHP')
     vx: literal.Real
     vy: literal.Real
@@ -156,3 +166,6 @@ class Rhp_1(Rhp):
 
         if not (1 <= self.j <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.j=}')
+
+        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999):
+            raise abc.Error('Invalid value.', f'{self.n=}')

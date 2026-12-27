@@ -79,7 +79,7 @@ def test_help(monkeypatch, capsys) -> None:
 def test_help_unknown_command_exits_2(monkeypatch, capsys) -> None:
     code, text = _run(monkeypatch, capsys, 'help', 'hello')
     assert code == 2
-    assert 'Error: No command hello; the commands are run, check, visualize, convert, plot.' in text
+    assert 'Error: No command hello; the commands are run, check, visualize, convert, plot, lsp.' in text
 
 
 @pytest.mark.parametrize('command', COMMANDS)
@@ -378,8 +378,8 @@ def test_convert_names_the_first_three_fatal_errors(monkeypatch, capsys, tmp_pat
         (['visualize', '-q', 'a.inp'], 'Unknown option -q.'),
         (['plot', 'a.outp'], 'pymcnp plot needs <number>.'),
         (['run'], 'pymcnp run needs <inp>.'),
-        (['nosuch'], 'pymcnp needs run, check, visualize, convert, plot or help, not nosuch.'),
-        ([], 'pymcnp needs run, check, visualize, convert, plot or help.'),
+        (['nosuch'], 'pymcnp needs run, check, visualize, convert, plot, lsp or help, not nosuch.'),
+        ([], 'pymcnp needs run, check, visualize, convert, plot, lsp or help.'),
         (['--bogus'], 'Unknown option --bogus.'),
     ],
 )

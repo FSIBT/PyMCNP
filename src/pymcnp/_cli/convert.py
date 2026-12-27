@@ -26,6 +26,8 @@ Exit codes:
          because PyMCNP cannot parse the tallies of an OUTP file.
 """
 
+__lazy_modules__ = ['pandas']
+
 import pathlib
 import sys
 

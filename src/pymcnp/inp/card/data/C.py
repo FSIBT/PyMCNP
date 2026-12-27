@@ -33,10 +33,11 @@ class C(Data):
             Error: Invalid value.
         """
 
-        if not (1 <= self.suffix <= 99_999_999):
+        if not (0 <= self.suffix <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.suffix=}')
 
-        if isinstance(self.ck, abc.Array):
+        # Bins of an image tally, e.g., FIR5, are distances, not cosines.
+        if isinstance(self.ck, abc.Array) and self.suffix % 10 != 5:
             if self.prefix == '*':
                 valid = len(self.ck) > 0 and self.ck[0] < 180 and self.ck[-1] == 0
             else:

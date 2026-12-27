@@ -1,6 +1,6 @@
 {
  "inp/invalid_00.inp": {
-  "error": "Expected ``Inp.title``.\nExpected Terminal[r'(.+\\n)']\n source[:200]='hello'",
+  "error": "Expected ``Inp.title``.\nExpected Terminal[r'(.*\\n)']\n source[:200]='hello'",
   "ok": false,
   "problems": [
    [
@@ -11,7 +11,7 @@
   ]
  },
  "inp/invalid_01.inp": {
-  "error": "Expected ``Inp.blank_0``.\nExpected Terminal[r'( *(?:\\$.*)?\\n\\n)']\n source[:200]='@4 imp:@=1\\n\\n1 so 3\\n\\nsdef\\nnps 10\\n'",
+  "error": "Expected ``Inp.blank_0``.\nExpected Terminal[r'( *(?:\\$.*)?\\n(?: *\\$.*\\n)*\\n)']\n source[:200]='@4 imp:@=1\\n\\n1 so 3\\n\\nsdef\\nnps 10\\n'",
   "ok": false,
   "problems": [
    [
@@ -22,7 +22,7 @@
   ]
  },
  "inp/invalid_02.inp": {
-  "error": "Expected ``Inp.blank_1``.\nExpected Terminal[r'( *(?:\\$.*)?\\n\\n)']\n source[:200]='\\nsdef\\nnps 10\\n'",
+  "error": "Expected ``Inp.blank_1``.\nExpected Terminal[r'( *(?:\\$.*)?\\n(?: *\\$.*\\n)*\\n)']\n source[:200]='\\nsdef\\nnps 10\\n'",
   "ok": false,
   "problems": [
    [
@@ -31,6 +31,79 @@
     "PyMCNP cannot parse this card: Expected ``Surface``. Checking stops at the first problem: fix it and run the check again to find further problems."
    ]
   ]
+ },
+ "inp/invalid_03.inp": {
+  "mcnp": "c1db6d9095a2e1083934a9d5ca619b02423ad11e1d99dec51c32bff170fe10a3",
+  "ok": true,
+  "problems": [
+   [
+    19,
+    "warning",
+    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
+   ]
+  ],
+  "remainder": "1c6028d004d2d381dc2068e73711a6734b19cbf5a42f504cb6fd90e981c27a66",
+  "remainder_len": 277
+ },
+ "inp/invalid_04.inp": {
+  "mcnp": "be51b2f987352e42b4428d492565bf1add58c5a758debbf54be790da1d978702",
+  "ok": true,
+  "problems": [],
+  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "remainder_len": 0
+ },
+ "inp/invalid_05.inp": {
+  "mcnp": "aa591ea9a04d703d645672299c3421972ae92dace8ecd254e2546df45776da6d",
+  "ok": true,
+  "problems": [],
+  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "remainder_len": 0
+ },
+ "inp/invalid_06.inp": {
+  "mcnp": "23e98946225ecbdbea8b91e7912b60f0ff32039deb43be9404262b3bf5308918",
+  "ok": true,
+  "problems": [
+   [
+    21,
+    "warning",
+    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
+   ]
+  ],
+  "remainder": "eb60f48a06074351817bc50b1e34af996605f93a91d749bac8838a99caf86657",
+  "remainder_len": 309
+ },
+ "inp/invalid_08.inp": {
+  "mcnp": "110be4fdf09e4a243a5df21ec0aa5414dfbe9d90830c0585bd2d2ee6b6475df0",
+  "ok": true,
+  "problems": [
+   [
+    15,
+    "warning",
+    "PyMCNP cannot parse this card: Expected end of card at 'J'. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
+   ]
+  ],
+  "remainder": "ff68549d87959f1170ea2137590327e9892db7384d92d92b0a536f03c0d76131",
+  "remainder_len": 94
+ },
+ "inp/invalid_09.inp": {
+  "mcnp": "4faf40023ec3ca5714fbb08c2395635e4023c9303bfdcb953feb9438d7b61e7a",
+  "ok": true,
+  "problems": [],
+  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "remainder_len": 0
+ },
+ "inp/invalid_10.inp": {
+  "mcnp": "d561e588ff4ed94ef9e128af72803f7f8e464bf906e99f0e5ce18aa87ca7c106",
+  "ok": true,
+  "problems": [
+   [
+    63,
+    "warning",
+    "PyMCNP cannot parse this card: Expected end of card at 'j'. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
+   ]
+  ],
+  "remainder": "011c3fac1bc7b05a26721faeca7345ba84c4ec6cb56f893639511b2d52098b3e",
+  "remainder_len": 138
  },
  "inp/invalid_12.inp": {
   "error": "Invalid value.\n card.j='2'",
@@ -43,8 +116,15 @@
    ]
   ]
  },
+ "inp/invalid_14.inp": {
+  "mcnp": "15513ffdac50d6be27dc2070d678707ea75ae72ff7e0f71b4b4d4c3be3f4a2e5",
+  "ok": true,
+  "problems": [],
+  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "remainder_len": 0
+ },
  "inp/invalid_19.inp": {
-  "error": "Expected ``Inp.blank_0``.\nExpected Terminal[r'( *(?:\\$.*)?\\n\\n)']\n source[:200]=' fill=e10 imp:n=1 $ embedded mesh fill cell\\n99 0 1 imp:n=0 $ outside world\\n\\n1 so 20\\n\\nkcode 500 1.0 50 100\\nksrc 1 1 5 1 -1 5 -1 -1 5 -1 1 5\\n     5 5 5 5 -5 5 -5 -5 5 -5 5 5\\n     1 1 -5 1 -1 -5 -1 -1 -5'",
+  "error": "Expected ``Inp.blank_0``.\nExpected Terminal[r'( *(?:\\$.*)?\\n(?: *\\$.*\\n)*\\n)']\n source[:200]=' fill=e10 imp:n=1 $ embedded mesh fill cell\\n99 0 1 imp:n=0 $ outside world\\n\\n1 so 20\\n\\nkcode 500 1.0 50 100\\nksrc 1 1 5 1 -1 5 -1 -1 5 -1 1 5\\n     5 5 5 5 -5 5 -5 -5 5 -5 5 5\\n     1 1 -5 1 -1 -5 -1 -1 -5'",
   "ok": false,
   "problems": [
    [
@@ -55,7 +135,7 @@
   ]
  },
  "inp/invalid_20.inp": {
-  "error": "Expected ``Inp.blank_0``.\nExpected Terminal[r'( *(?:\\$.*)?\\n\\n)']\n source[:200]=' fill=1e10 (20 0 0) imp:n=1 $ fill cell 1\\n21 0 -2 fill=1e10 (-20 0 0 -1 1 0 1 1 0) imp:n=1 $ fill cell 2\\n\\n1 so 20\\n\\nkcode 500 1.0 50 100\\nksrc 1 1 5 1 -1 5 -1 -1 5 -1 1 5\\n     5 5 5 5 -5 5 -5 -5 5 -5 5 '",
+  "error": "Expected ``Inp.blank_0``.\nExpected Terminal[r'( *(?:\\$.*)?\\n(?: *\\$.*\\n)*\\n)']\n source[:200]=' fill=1e10 (20 0 0) imp:n=1 $ fill cell 1\\n21 0 -2 fill=1e10 (-20 0 0 -1 1 0 1 1 0) imp:n=1 $ fill cell 2\\n\\n1 so 20\\n\\nkcode 500 1.0 50 100\\nksrc 1 1 5 1 -1 5 -1 -1 5 -1 1 5\\n     5 5 5 5 -5 5 -5 -5 5 -5 5 '",
   "ok": false,
   "problems": [
    [
@@ -65,21 +145,94 @@
    ]
   ]
  },
- "inp/invalid_32.inp": {
-  "mcnp": "a981ad5bb9d852914802769c7622cd8be48c539bab2b9fe1899bdb45df98c21e",
+ "inp/invalid_29.inp": {
+  "mcnp": "48aeda47dc998ac10eaa601f30d18b881977caaf0cc44ccc9eb24cfd94f95986",
   "ok": true,
   "problems": [
    [
-    18,
+    25,
     "warning",
-    "PyMCNP cannot parse this card: Expected end of card at 'T'. Checking stops at the first problem: fix it and run the check again to find further problems."
+    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
    ]
   ],
-  "remainder": "ad357acdbd1be50cda69aba39811e86746320829b5e81f3413f96a6a0e8166de",
-  "remainder_len": 767
+  "remainder": "2dc184c60a54e63c362033980829f45f9d01e281362dda409e3fca98f1f7eab4",
+  "remainder_len": 725
+ },
+ "inp/invalid_32.inp": {
+  "mcnp": "d215f67053ca846b653bbd7fa61b749d06d6c44a4812eec098c16c329d1f27fe",
+  "ok": true,
+  "problems": [
+   [
+    19,
+    "warning",
+    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
+   ]
+  ],
+  "remainder": "8b092b3c8484f277e31c4d212abeb3122e2ce3fdade90fa0e83e166969946662",
+  "remainder_len": 58
+ },
+ "inp/invalid_33.inp": {
+  "mcnp": "78eca272f3c34741f07ee6a7ad6bf9d1bbe4fbe05e8324bf248bb7833f7a828e",
+  "ok": true,
+  "problems": [
+   [
+    22,
+    "warning",
+    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
+   ]
+  ],
+  "remainder": "1a312b15dfad7cdf171a0a9611bbd36922fd53efcbff1d473f8134ab690fd256",
+  "remainder_len": 327
+ },
+ "inp/invalid_34.inp": {
+  "mcnp": "7d27aa258279984ef5d670f58986676e4cf62d57ccd26067afb21209ef24571c",
+  "ok": true,
+  "problems": [],
+  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "remainder_len": 0
+ },
+ "inp/invalid_39.inp": {
+  "mcnp": "7af644cf50e011e27af4325687b1cd3a160658171ebdb33d1dceba107ad174fb",
+  "ok": true,
+  "problems": [
+   [
+    66,
+    "warning",
+    "PyMCNP cannot parse this card: Expected end of card at 'c'. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
+   ]
+  ],
+  "remainder": "9520017806905f52c1bea03c2e6f60fd12211afa14bda32c2ef76ed5e39c40cf",
+  "remainder_len": 196
+ },
+ "inp/invalid_41.inp": {
+  "mcnp": "3c28f90f213a8f10733e677b8a983f4de8135c77eac5e30b061178a44735ad20",
+  "ok": true,
+  "problems": [],
+  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "remainder_len": 0
+ },
+ "inp/invalid_43.inp": {
+  "mcnp": "cc7974111c141096275e73004b1106f23c98a416a089d8f2913416e0b62631a4",
+  "ok": true,
+  "problems": [
+   [
+    66,
+    "warning",
+    "PyMCNP cannot parse this card: Expected end of card at 'c'. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
+   ]
+  ],
+  "remainder": "88068f6acacddbd7c8339fcbb0eea0ecdc4c0eb0172a5df73520f108f8ea40d3",
+  "remainder_len": 130
+ },
+ "inp/invalid_44.inp": {
+  "mcnp": "0b3a9b167fddef673b7dba37b2cd257a776421037c43094add6079fb9bcca85a",
+  "ok": true,
+  "problems": [],
+  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "remainder_len": 0
  },
  "inp/todo_02.inp": {
-  "error": "Expected ``Inp.blank_0``.\nExpected Terminal[r'( *(?:\\$.*)?\\n\\n)']\n source[:200]=' fill=e10 imp:n=1 $ fill cell\\nc\\n21 0 2 imp:n=0 $ outside world\\n\\n2 so 17.4\\n\\nkcode 1000 1.0 10 100\\nksrc -5.0 0.0 0.0 5.0 0.0 0.0\\n     0.0 -5.0 0.0 0.0 5.0 0.0\\n     0.0 0.0 -5.0 0.0 0.0 5.0\\ntotnu no\\nm1 9'",
+  "error": "Expected ``Inp.blank_0``.\nExpected Terminal[r'( *(?:\\$.*)?\\n(?: *\\$.*\\n)*\\n)']\n source[:200]=' fill=e10 imp:n=1 $ fill cell\\nc\\n21 0 2 imp:n=0 $ outside world\\n\\n2 so 17.4\\n\\nkcode 1000 1.0 10 100\\nksrc -5.0 0.0 0.0 5.0 0.0 0.0\\n     0.0 -5.0 0.0 0.0 5.0 0.0\\n     0.0 0.0 -5.0 0.0 0.0 5.0\\ntotnu no\\nm1 9'",
   "ok": false,
   "problems": [
    [
@@ -90,7 +243,7 @@
   ]
  },
  "inp/todo_13.inp": {
-  "error": "Expected ``Inp.blank_0``.\nExpected Terminal[r'( *(?:\\$.*)?\\n\\n)']\n source[:200]='(3) 1 1 3 1 1 1\\n     1 2 3 2 1 1 1 1 1 1 1 4(2) 2 1 1 1 1 3 4(1) 1\\n     1 2 3 1 1 1 1 1 1 1\\n5 3 -0.5 -11 10 12 imp:n=1 u=2\\n6 4 -0.4 11:-10:-12 imp:n=1 u=2\\n7 0 -13 imp:n=1 u=3 fill=5\\n8 3 -0.5 13 imp:n='",
+  "error": "Expected ``Inp.blank_0``.\nExpected Terminal[r'( *(?:\\$.*)?\\n(?: *\\$.*\\n)*\\n)']\n source[:200]='(3) 1 1 3 1 1 1\\n     1 2 3 2 1 1 1 1 1 1 1 4(2) 2 1 1 1 1 3 4(1) 1\\n     1 2 3 1 1 1 1 1 1 1\\n5 3 -0.5 -11 10 12 imp:n=1 u=2\\n6 4 -0.4 11:-10:-12 imp:n=1 u=2\\n7 0 -13 imp:n=1 u=3 fill=5\\n8 3 -0.5 13 imp:n='",
   "ok": false,
   "problems": [
    [
@@ -107,7 +260,7 @@
    [
     14,
     "warning",
-    "PyMCNP cannot parse this card: Expected end of card at 'res'. Checking stops at the first problem: fix it and run the check again to find further problems."
+    "PyMCNP cannot parse this card: Expected end of card at 'res'. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
    ]
   ],
   "remainder": "5f74cbff6ce3cda384be6dfe4be9180bab1396ead9513976a6de0c4856023983",
@@ -120,7 +273,7 @@
    [
     32,
     "warning",
-    "PyMCNP cannot parse this card: Expected end of card at '(5<(3[-2:2'. Checking stops at the first problem: fix it and run the check again to find further problems."
+    "PyMCNP cannot parse this card: Expected end of card at '(5<(3[-2:2'. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
    ]
   ],
   "remainder": "0f9c45149281e79794e45af3585c540e3a502be8ff171084e4648782ed609683",
@@ -140,51 +293,11 @@
    [
     22,
     "warning",
-    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems."
+    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
    ]
   ],
   "remainder": "974121d89da0336b43c50e6fa7b14a842a781d755415c0eff625e274bb3d72d4",
   "remainder_len": 213
- },
- "inp/valid_03.inp": {
-  "mcnp": "c1db6d9095a2e1083934a9d5ca619b02423ad11e1d99dec51c32bff170fe10a3",
-  "ok": true,
-  "problems": [
-   [
-    19,
-    "warning",
-    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems."
-   ]
-  ],
-  "remainder": "1c6028d004d2d381dc2068e73711a6734b19cbf5a42f504cb6fd90e981c27a66",
-  "remainder_len": 277
- },
- "inp/valid_04.inp": {
-  "mcnp": "be51b2f987352e42b4428d492565bf1add58c5a758debbf54be790da1d978702",
-  "ok": true,
-  "problems": [],
-  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "remainder_len": 0
- },
- "inp/valid_05.inp": {
-  "mcnp": "aa591ea9a04d703d645672299c3421972ae92dace8ecd254e2546df45776da6d",
-  "ok": true,
-  "problems": [],
-  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "remainder_len": 0
- },
- "inp/valid_06.inp": {
-  "mcnp": "23e98946225ecbdbea8b91e7912b60f0ff32039deb43be9404262b3bf5308918",
-  "ok": true,
-  "problems": [
-   [
-    21,
-    "warning",
-    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems."
-   ]
-  ],
-  "remainder": "eb60f48a06074351817bc50b1e34af996605f93a91d749bac8838a99caf86657",
-  "remainder_len": 309
  },
  "inp/valid_07.inp": {
   "mcnp": "46c719103a324c9a3b03bd80c9a48fc2180d05fea887fa5529d04114c43a5b72",
@@ -193,44 +306,11 @@
    [
     18,
     "warning",
-    "PyMCNP cannot parse this card: Expected end of card at '(11<16[-10:10'. Checking stops at the first problem: fix it and run the check again to find further problems."
+    "PyMCNP cannot parse this card: Expected end of card at '(11<16[-10:10'. Checking stops at the first problem: fix it and run the check again to find further problems. If the card is correct, copy it unchanged with --pass-through (pass_through=True in Python)."
    ]
   ],
   "remainder": "38a421895a95746d8f1a2cef5a7fe8cf1399e09eef3390825a61b0194ccd3780",
   "remainder_len": 74
- },
- "inp/valid_08.inp": {
-  "mcnp": "110be4fdf09e4a243a5df21ec0aa5414dfbe9d90830c0585bd2d2ee6b6475df0",
-  "ok": true,
-  "problems": [
-   [
-    15,
-    "warning",
-    "PyMCNP cannot parse this card: Expected end of card at 'J'. Checking stops at the first problem: fix it and run the check again to find further problems."
-   ]
-  ],
-  "remainder": "ff68549d87959f1170ea2137590327e9892db7384d92d92b0a536f03c0d76131",
-  "remainder_len": 94
- },
- "inp/valid_09.inp": {
-  "mcnp": "4faf40023ec3ca5714fbb08c2395635e4023c9303bfdcb953feb9438d7b61e7a",
-  "ok": true,
-  "problems": [],
-  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "remainder_len": 0
- },
- "inp/valid_10.inp": {
-  "mcnp": "d561e588ff4ed94ef9e128af72803f7f8e464bf906e99f0e5ce18aa87ca7c106",
-  "ok": true,
-  "problems": [
-   [
-    63,
-    "warning",
-    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems."
-   ]
-  ],
-  "remainder": "011c3fac1bc7b05a26721faeca7345ba84c4ec6cb56f893639511b2d52098b3e",
-  "remainder_len": 138
  },
  "inp/valid_11.inp": {
   "mcnp": "686c415c87eacc60498aa84b396f7effa69e1bdc7cfd84d94355970d4252ecb3",
@@ -238,19 +318,6 @@
   "problems": [],
   "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "remainder_len": 0
- },
- "inp/valid_14.inp": {
-  "mcnp": "aa0bf8ac8f139e5c7016060016311277fe518b0a1df3c212b0f76a9ae14d313f",
-  "ok": true,
-  "problems": [
-   [
-    90,
-    "warning",
-    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems."
-   ]
-  ],
-  "remainder": "6c7e62f97301620f326cda7eabd42b377e3fd09e785777e6280643e29a482fae",
-  "remainder_len": 73
  },
  "inp/valid_15.inp": {
   "mcnp": "749a8b57edef410e3913b3a290521e7c9812b5434d3d8897386f828e06343c9c",
@@ -329,41 +396,8 @@
   "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "remainder_len": 0
  },
- "inp/valid_29.inp": {
-  "mcnp": "48aeda47dc998ac10eaa601f30d18b881977caaf0cc44ccc9eb24cfd94f95986",
-  "ok": true,
-  "problems": [
-   [
-    25,
-    "warning",
-    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems."
-   ]
-  ],
-  "remainder": "2dc184c60a54e63c362033980829f45f9d01e281362dda409e3fca98f1f7eab4",
-  "remainder_len": 725
- },
  "inp/valid_31.inp": {
   "mcnp": "92756dc678c309c291b88787537081081c626ef34d1baba8641f57877bc4b0d4",
-  "ok": true,
-  "problems": [],
-  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "remainder_len": 0
- },
- "inp/valid_33.inp": {
-  "mcnp": "78eca272f3c34741f07ee6a7ad6bf9d1bbe4fbe05e8324bf248bb7833f7a828e",
-  "ok": true,
-  "problems": [
-   [
-    22,
-    "warning",
-    "PyMCNP cannot parse this card: Expected ``Data``. Checking stops at the first problem: fix it and run the check again to find further problems."
-   ]
-  ],
-  "remainder": "1a312b15dfad7cdf171a0a9611bbd36922fd53efcbff1d473f8134ab690fd256",
-  "remainder_len": 327
- },
- "inp/valid_34.inp": {
-  "mcnp": "7d27aa258279984ef5d670f58986676e4cf62d57ccd26067afb21209ef24571c",
   "ok": true,
   "problems": [],
   "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -377,14 +411,14 @@
   "remainder_len": 0
  },
  "inp/valid_36.inp": {
-  "mcnp": "a100f912d8fa7672935ff80517e1ca1ee2b7806a65048e63e60cfb3c70457551",
+  "mcnp": "ad91ff84431f51ba2be1496752ba8ab9fe0075d2bc6c259850fef1a139f02d12",
   "ok": true,
   "problems": [],
   "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "remainder_len": 0
  },
  "inp/valid_37.inp": {
-  "mcnp": "f8fa477a742d9fb7b4b395754f56f2a2243f68c22feea905a8259ce6ec32b152",
+  "mcnp": "7a7fb266e95841c57479c1d87ad8c88770b2b4335d3dba5ec4afa6af6541b1c1",
   "ok": true,
   "problems": [],
   "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -397,19 +431,6 @@
   "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "remainder_len": 0
  },
- "inp/valid_39.inp": {
-  "mcnp": "7af644cf50e011e27af4325687b1cd3a160658171ebdb33d1dceba107ad174fb",
-  "ok": true,
-  "problems": [
-   [
-    66,
-    "warning",
-    "PyMCNP cannot parse this card: Expected end of card at 'c'. Checking stops at the first problem: fix it and run the check again to find further problems."
-   ]
-  ],
-  "remainder": "9520017806905f52c1bea03c2e6f60fd12211afa14bda32c2ef76ed5e39c40cf",
-  "remainder_len": 196
- },
  "inp/valid_40.inp": {
   "mcnp": "18deab93d060a9ac85115733cdb153f496a8d2fe04e9f0b01f8077b29f17234f",
   "ok": true,
@@ -417,35 +438,8 @@
   "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "remainder_len": 0
  },
- "inp/valid_41.inp": {
-  "mcnp": "3c28f90f213a8f10733e677b8a983f4de8135c77eac5e30b061178a44735ad20",
-  "ok": true,
-  "problems": [],
-  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "remainder_len": 0
- },
  "inp/valid_42.inp": {
   "mcnp": "52c17d964af5297f88983c086c8e6ba25a33bf42581de3402b2dcd2ad7b939ef",
-  "ok": true,
-  "problems": [],
-  "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "remainder_len": 0
- },
- "inp/valid_43.inp": {
-  "mcnp": "cc7974111c141096275e73004b1106f23c98a416a089d8f2913416e0b62631a4",
-  "ok": true,
-  "problems": [
-   [
-    66,
-    "warning",
-    "PyMCNP cannot parse this card: Expected end of card at 'c'. Checking stops at the first problem: fix it and run the check again to find further problems."
-   ]
-  ],
-  "remainder": "88068f6acacddbd7c8339fcbb0eea0ecdc4c0eb0172a5df73520f108f8ea40d3",
-  "remainder_len": 130
- },
- "inp/valid_44.inp": {
-  "mcnp": "0b3a9b167fddef673b7dba37b2cd257a776421037c43094add6079fb9bcca85a",
   "ok": true,
   "problems": [],
   "remainder": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

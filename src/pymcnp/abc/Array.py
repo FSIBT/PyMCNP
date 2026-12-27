@@ -8,6 +8,7 @@ import itertools
 import collections
 import collections.abc
 
+from ._blank import BLANK
 from .Error import Error
 from .Symbol import Symbol
 from .Symbol import _parse_at
@@ -70,7 +71,7 @@ class ArraySpace(Terminal):
     Represents spaces for array items.
     """
 
-    _pattern = re.compile(r'( *(?:\$.+)?\n {1,5} *| +&(?: *\$.*)?\n *| *\n +| +)', re.IGNORECASE)
+    _pattern = re.compile(rf'({BLANK})', re.IGNORECASE)
     _default = ' '
 
 

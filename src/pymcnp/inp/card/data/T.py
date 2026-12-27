@@ -32,7 +32,7 @@ class T_0(T):
     keyword: typing.Annotated[abc.Terminal, r'T'] = abc.Terminal[r'T']('T')
     suffix: literal.Integer
     t: typing.Annotated[abc.Array, literal.Real, None] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
-    nt: typing.Annotated[abc.Terminal, r'NT'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+    nt: typing.Annotated[abc.Terminal, r'NT|T'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     c: typing.Annotated[abc.Terminal, r'C'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
 
     def __post_init__(self) -> None:

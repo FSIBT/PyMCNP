@@ -1,3 +1,5 @@
+__lazy_modules__ = ['numpy']
+
 import typing
 
 import numpy
@@ -15,6 +17,7 @@ class Trc(Surface):
     Attributes:
         prefix: trc surface card ``prefix`` parameter.
         j: trc surface card ``j`` parameter.
+        n: trc surface card ``n`` parameter, the number of a ``TR`` card.
         keyword: trc surface card ``r'TRC'`` symbol.
         vx: trc surface card ``vx`` parameter.
         vy: trc surface card ``vy`` parameter.
@@ -28,6 +31,7 @@ class Trc(Surface):
 
     prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     j: literal.Integer
+    n: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: typing.Annotated[abc.Terminal, r'TRC'] = abc.Terminal[r'TRC']('TRC')
     vx: literal.Real
     vy: literal.Real
@@ -48,6 +52,9 @@ class Trc(Surface):
 
         if not (1 <= self.j <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.j=}')
+
+        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999):
+            raise abc.Error('Invalid value.', f'{self.n=}')
 
     def to_show(self, shapes: abc.Endpoint = _show.pyvista) -> abc.Visualization:
         """

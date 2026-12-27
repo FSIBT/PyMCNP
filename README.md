@@ -44,6 +44,8 @@ The command line interface checks, runs, converts, plots, and visualizes MCNP fi
     pymcnp convert outp --csv example_00.outp
     pymcnp visualize example_00.inp
 
+`pymcnp lsp` is a language server, with which [editors](https://pymcnp.readthedocs.io/en/latest/cli.html#editors) such as Neovim, Helix and Emacs check and format MCNP input files.
+
 The files are in the [examples](https://github.com/FSIBT/PyMCNP/tree/main/examples) directory, which has many more examples.
 
 ## Automation with AI Coding Agents

@@ -119,6 +119,27 @@ class Test_Roundtrip_MCNP:
         assert 'fatal error' not in out_rewritten
 
 
+@pytest.mark.mcnp
+@pytest.mark.skipif(shutil.which('mcnp6') is None, reason='mcnp6 is not installed')
+@pytest.mark.parametrize('path', sorted(FILES.glob('valid_*.inp')), ids=lambda path: path.stem)
+def test_mcnp_accepts_valid_fixtures(path, tmp_path):  # pragma: no cover (only with --run-mcnp)
+    """
+    Checks that MCNP accepts every fixture named ``valid_``; one it rejects is named ``invalid_``, even if PyMCNP parses it.
+    """
+
+    shutil.copy(path, tmp_path / 'inp')
+    # Only checks the input (``i``), without cross sections or histories.
+    result = subprocess.run(['mcnp6', 'i', 'i=inp', 'o=out'], cwd=tmp_path, capture_output=True, timeout=300, check=False)
+    output = tmp_path / 'out'
+    if not output.exists():
+        pytest.skip('mcnp6 on PATH does not produce output (stub or broken install)')
+
+    text = output.read_text(errors='replace') + result.stdout.decode(errors='replace')
+    # A cross-section library that is not installed is not a fault of the input.
+    errors = [line for line in text.splitlines() if ('fatal error. ' in line or 'bad trouble' in line) and 'cross-section tables missing' not in line]
+    assert errors == []
+
+
 def test_wrap_keeps_dollar_comment():
     source = 'title\n1 0 -1\n\n1 so 1\n\nimp:n 1 ' + ' '.join(['1'] * 60) + ' $ importance\n\n'
     inp, _ = pymcnp.Inp.from_mcnp(source)

@@ -17,16 +17,13 @@ class F(Data):
 
     Limitations: ``Data.from_mcnp`` tries ``F_0`` first, so a point detector without ``ND``, e.g.,
     ``F5:p 0 0 0 1``, parses as ``F_0`` with ``x y z ro`` read as four cells or surfaces; only
-    ``F5:p 0 0 0 1 ND`` parses as ``F_1``. ``+F6`` parses only with a particle, e.g., ``+F6:n 1``; ``+F6 1``,
-    as MCNP writes it, does not parse.
+    ``F5:p 0 0 0 1 ND`` parses as ``F_1``. ``F_3`` is ``+F6``, the energy deposition of all particles, without a particle.
     """
 
     if typing.TYPE_CHECKING:
-        prefix: typing.Annotated[abc.Terminal, r'\+'] | typing.Annotated[abc.Terminal, r'']
+        prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r'']
         keyword: typing.Annotated[abc.Terminal, r'F']
         suffix: literal.Integer
-        colon: typing.Annotated[abc.Terminal, r':']
-        particle: literal.Particle
 
 
 class F_0(F):
@@ -40,7 +37,7 @@ class F_0(F):
 
     Attributes:
         prefix: f data card ``prefix`` parameter, ``+`` for +F6, the energy deposition of all particles
-            (parsed only with a particle, e.g., ``+F6:n 1``, not as ``+F6 1``).
+            with a particle, e.g., ``+F6:n 1``; without, see ``F_3``.
         keyword: f data card ``r'F'`` symbol.
         suffix: f data card ``n`` parameter, the tally number, whose last digit is the tally type.
         colon: f data card ``r':'`` symbol.
@@ -49,7 +46,7 @@ class F_0(F):
         t: f data card ``r'T'`` symbol, which adds the total over the surfaces or cells.
     """
 
-    prefix: typing.Annotated[abc.Terminal, r'\+'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+    prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: typing.Annotated[abc.Terminal, r'F'] = abc.Terminal[r'F']('F')
     suffix: literal.Integer
     colon: typing.Annotated[abc.Terminal, r':'] = abc.Terminal[r':'](':')
@@ -77,6 +74,7 @@ class F_1(F):
     ``F_0``. Built in Python, it writes either.
 
     Attributes:
+        prefix: f data card ``prefix`` parameter, ``*`` for energy flux.
         keyword: f data card ``r'F'`` symbol.
         suffix: f data card ``n`` parameter.
         colon: f data card ``r':'`` symbol.
@@ -85,6 +83,7 @@ class F_1(F):
         nd: f data card ``r'ND'`` symbol.
     """
 
+    prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: typing.Annotated[abc.Terminal, r'F'] = abc.Terminal[r'F']('F')
     suffix: literal.Integer
     colon: typing.Annotated[abc.Terminal, r':'] = abc.Terminal[r':'](':')
@@ -109,6 +108,7 @@ class F_2(F):
     Represents f data cards, form #2: the F5 ring detector tally, ``F5a:pl ao r ro [ND]``, with ``a`` X, Y or Z.
 
     Attributes:
+        prefix: f data card ``prefix`` parameter, ``*`` for energy flux.
         keyword: f data card ``r'F'`` symbol.
         suffix: f data card ``n`` parameter.
         suffix_a: f data card ``a`` parameter.
@@ -118,6 +118,7 @@ class F_2(F):
         nd: f data card ``r'ND'`` symbol.
     """
 
+    prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: typing.Annotated[abc.Terminal, r'F'] = abc.Terminal[r'F']('F')
     suffix: literal.Integer
     suffix_a: typing.Annotated[abc.Terminal, r'X|Y|Z']
@@ -135,4 +136,34 @@ class F_2(F):
         """
 
         if not (1 <= self.suffix <= 99_999_999):
+            raise abc.Error('Invalid value.', f'{self.suffix=}')
+
+
+class F_3(F):
+    """
+    Represents f data cards, form #3: the collision heating tally of all particles, ``+F6 c1 ... ck [T]``.
+
+    Attributes:
+        prefix: f data card ``r'+'`` symbol.
+        keyword: f data card ``r'F'`` symbol.
+        suffix: f data card ``n`` parameter, which ends in 6.
+        s: f data card ``s`` parameter, the cells.
+        t: f data card ``r'T'`` symbol, which adds the total over the cells.
+    """
+
+    prefix: typing.Annotated[abc.Terminal, r'\+'] = abc.Terminal[r'\+']('+')
+    keyword: typing.Annotated[abc.Terminal, r'F'] = abc.Terminal[r'F']('F')
+    suffix: literal.Integer
+    s: typing.Annotated[abc.Array, group.ParenthesizedIntegers | literal.Real, None]
+    t: typing.Annotated[abc.Terminal, r'T'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+
+    def __post_init__(self) -> None:
+        """
+        Validates f data cards, form #3.
+
+        Raises:
+            Error: Invalid value.
+        """
+
+        if not (1 <= self.suffix <= 99_999_999 and self.suffix % 10 == 6):
             raise abc.Error('Invalid value.', f'{self.suffix=}')

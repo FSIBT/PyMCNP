@@ -2,6 +2,7 @@ import re
 import dataclasses
 
 from .. import abc
+from ..abc._blank import BLANK
 
 
 class OptionSpace(abc.Terminal):
@@ -9,7 +10,7 @@ class OptionSpace(abc.Terminal):
     Represents spaces for parameters.
     """
 
-    _pattern = re.compile(r'( *(?:\$.+)?\n {1,5} *| +&(?: *\$.*)?\n +|\n {1,5} *| +)', re.IGNORECASE)
+    _pattern = re.compile(rf'({BLANK})', re.IGNORECASE)
     _default = ' '
 
 

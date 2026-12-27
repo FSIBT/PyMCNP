@@ -8,6 +8,8 @@ class Test_Df(classes.Test_FromMcnp):
         'iu 1',
         'fac 1',
         'ic 99',
+        'ic=10',
+        'LOG',
     ]
     EXAMPLES_FROM_MCNP_INVALID = [
         'iu=30',

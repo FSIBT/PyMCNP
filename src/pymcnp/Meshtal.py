@@ -1,3 +1,5 @@
+__lazy_modules__ = ['pandas']
+
 import collections.abc
 import pathlib
 import typing

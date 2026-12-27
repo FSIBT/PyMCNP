@@ -16,6 +16,8 @@ from .Array import _parse_hint
 from .Symbol import Symbol
 from .Symbol import _parse
 from .Symbol import _parse_at
+from .Symbol import _starts_of
+from .Symbol import _STARTS
 from .Terminal import Terminal
 from ._path import get_path
 from ._path import set_path
@@ -256,6 +258,7 @@ class Nonterminal(Symbol):
         """
 
         super().__init_subclass__()
+        _STARTS.clear()
 
         # Subclassing a nonterminal with fields: inheriting its dataclass as is, without adding a form.
         bases = [base for base in cls.__bases__ if issubclass(base, Nonterminal) and base._fields]
@@ -390,6 +393,15 @@ class Nonterminal(Symbol):
         return clone
 
     @classmethod
+    def _find_starts(cls) -> tuple[re.Pattern, ...] | None:
+        if cls._from_mcnp_at.__func__ is not Nonterminal._from_mcnp_at.__func__:  # ty: ignore[unresolved-attribute]
+            # The class parses in its own way.
+            return None
+        if cls._forms:
+            return _starts_of(cls._forms)
+        return _starts_of(next(iter(cls._fields.values()))) if cls._fields else None
+
+    @classmethod
     def _from_mcnp_at(cls, source: str, pos: int) -> tuple[typing.Self, int]:
         """
         Compiles source strings at positions into their corresponding nonterminal symbols.
@@ -426,6 +438,8 @@ class Nonterminal(Symbol):
                     and not isinstance(parameters[name], EMPTY_STRING_TYPE)  # Checking parameter is not empty.
                     and cls._space != (EMPTY_STRING_TYPE,)  # Checking if this consituent has spaces.
                     and name not in _space_null(cls._fields)
+                    # A designator follows its number directly, e.g., ``E4:n``.
+                    and not (name == 'suffix' and 'designator' in cls._fields and source.startswith(':', pos))
                 ):
                     try:
                         space, pos = _parse_at(cls._space, source, pos)
@@ -476,6 +490,8 @@ class Nonterminal(Symbol):
 
         Space = type(self)._space[0]
         null = _space_null(type(self)._fields)
+        if getattr(self, '_designator', '') != '':
+            null = null | {'suffix'}
 
         # The stored constituents, which a subclass's property may present differently, e.g., ``Inp.message`` as None.
         names = list(type(self)._fields)

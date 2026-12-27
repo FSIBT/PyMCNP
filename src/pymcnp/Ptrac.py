@@ -1,3 +1,5 @@
+__lazy_modules__ = ['pandas']
+
 import re
 import typing
 import warnings

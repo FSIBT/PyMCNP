@@ -91,6 +91,10 @@ class Terminal(Symbol, str):
 
         return str.__new__(cls, match[0]), match.end()
 
+    @classmethod
+    def _find_starts(cls) -> tuple[re.Pattern, ...] | None:
+        return (cls._pattern,) if cls._from_mcnp_at.__func__ is Terminal._from_mcnp_at.__func__ else None  # ty: ignore[unresolved-attribute]
+
     def to_mcnp(self) -> str:
         """
         Decompiles symbols into their corresponding terminal source strings.

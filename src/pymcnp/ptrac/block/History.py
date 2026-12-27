@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = ['pandas']
+
 import sys
 import typing
 import warnings

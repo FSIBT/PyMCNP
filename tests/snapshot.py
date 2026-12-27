@@ -5,7 +5,7 @@ The reference is ``files/snapshot.json``. Regenerate it only for an intended cha
 
     uv run python -c "import json,sys; sys.path.insert(0,'tests'); import snapshot; json.dump(snapshot.record_all(), open('files/snapshot.json','w'), indent=1, sort_keys=True)"
 
-Some fixtures guard specific behaviour through their ``remainder_len: 0`` entry, e.g., ``inp/valid_34.inp``
+Some fixtures guard specific behaviour through their ``remainder_len: 0`` entry, e.g., ``inp/invalid_34.inp``
 (issue #7) and ``inp/valid_42.inp`` (vertical format).
 """
 
@@ -50,9 +50,11 @@ def _norm(text: str) -> str:
 def _frame(df: pandas.DataFrame) -> dict:
     """
     Fingerprints a dataframe by its CSV text, which is stable across pandas versions.
+
+    Text columns are ``object`` in pandas 2 and ``str`` in pandas 3; both are recorded as ``str``.
     """
 
-    return {'columns': [str(c) for c in df.columns], 'dtypes': [str(t) for t in df.dtypes], 'hash': _sha(df.to_csv(index=True, lineterminator='\n'))}
+    return {'columns': [str(c) for c in df.columns], 'dtypes': ['str' if str(t) == 'object' else str(t) for t in df.dtypes], 'hash': _sha(df.to_csv(index=True, lineterminator='\n'))}
 
 
 def record(path: pathlib.Path) -> dict:

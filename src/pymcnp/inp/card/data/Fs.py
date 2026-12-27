@@ -19,7 +19,7 @@ class Fs(Data):
 
     keyword: typing.Annotated[abc.Terminal, r'FS'] = abc.Terminal[r'FS']('FS')
     suffix: literal.Integer
-    s: typing.Annotated[abc.Array, literal.Integer, None] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+    s: typing.Annotated[abc.Array, literal.Real, None] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     t: typing.Annotated[abc.Terminal, r'T'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     c: typing.Annotated[abc.Terminal, r'C'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
 
@@ -31,8 +31,9 @@ class Fs(Data):
             Error: Invalid value.
         """
 
-        if not (1 <= self.suffix <= 99_999_999):
+        if not (0 <= self.suffix <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.suffix=}')
 
-        if not isinstance(self.s, abc.Terminal) and not all(1 <= sk <= 99_999_999 for sk in self.s):
+        # A negative surface number is the other side of the surface; bins of an image tally, e.g., FIR5, are real numbers.
+        if self.suffix % 10 != 5 and isinstance(self.s, abc.Array) and not all(1 <= abs(sk) <= 99_999_999 for sk in self.s):
             raise abc.Error('Invalid value.', f'{self.s=}')

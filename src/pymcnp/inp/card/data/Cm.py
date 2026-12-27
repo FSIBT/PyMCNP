@@ -27,5 +27,5 @@ class Cm(Data):
             Error: Invalid value.
         """
 
-        if not (1 <= self.suffix <= 99_999_999):
+        if not (0 <= self.suffix <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.suffix=}')

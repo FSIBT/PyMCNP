@@ -5,6 +5,7 @@ Usage:
     pymcnp visualize [<args>...]
     pymcnp convert [<args>...]
     pymcnp plot [<args>...]
+    pymcnp lsp [<args>...]
     pymcnp help [<command>]
     pymcnp --version
 
@@ -15,6 +16,7 @@ Commands:
     visualize  Create a 3D visualization of an input file.
     convert    Convert OUTP, PTRAC, or MESHTAL files to CSV or parquet.
     plot       Plot the output of an MCNP simulation.
+    lsp        Run a language server for editors.
     help       Show help for a specific command.
 
 Options:
@@ -46,6 +48,7 @@ from . import check
 from . import visualize
 from . import convert
 from . import plot
+from . import lsp
 
 
 def _showwarning(message: Warning | str, category: type[Warning], filename: str, lineno: int, file=None, line: str | None = None) -> None:
@@ -98,8 +101,10 @@ def _main() -> None:
         convert.main()
     elif args['plot']:
         plot.main()
+    elif args['lsp']:
+        lsp.main()
     elif args['help']:
-        commands = {'run': run, 'check': check, 'visualize': visualize, 'convert': convert, 'plot': plot}
+        commands = {'run': run, 'check': check, 'visualize': visualize, 'convert': convert, 'plot': plot, 'lsp': lsp}
         if args['<command>'] is None:
             print(str(__doc__)[1:-1])
         elif args['<command>'] in commands:

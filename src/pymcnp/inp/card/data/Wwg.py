@@ -17,7 +17,7 @@ class Wwg(Data):
         ie: wwg data card ``ie`` parameter.
     """
 
-    keyword: typing.Annotated[abc.Terminal, r'WWG'] = abc.Terminal[r'WWG']('WWG')
+    keyword: typing.Annotated[abc.Terminal, r'WWG(?::[^\s:]+)?'] = abc.Terminal[r'WWG(?::[^\s:]+)?']('WWG')
     it: literal.Integer
     ic: literal.Real | literal.Jump | typing.Annotated[abc.Terminal, r''] = literal.Jump('J')
     wg: literal.Real | literal.Jump | typing.Annotated[abc.Terminal, r''] = literal.Jump('J')

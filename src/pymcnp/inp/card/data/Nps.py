@@ -17,6 +17,6 @@ class Nps(Data):
     """
 
     keyword: typing.Annotated[abc.Terminal, r'NPS'] = abc.Terminal[r'NPS']('NPS')
-    npp: literal.Integer
-    npsmg: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+    npp: literal.Integer | literal.Real
+    npsmg: literal.Integer | literal.Jump | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     n_per_batch: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')

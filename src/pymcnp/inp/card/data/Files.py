@@ -21,6 +21,6 @@ class Files(Data):
     keyword: typing.Annotated[abc.Terminal, r'FILES'] = abc.Terminal[r'FILES']('FILES')
     unit_no: literal.Integer
     filename: typing.Annotated[abc.Terminal, r'\S+']
-    access: typing.Annotated[abc.Terminal, r'SEQUENTIAL|DIRECT|S|D']
-    form: typing.Annotated[abc.Terminal, r'FORMATTED|UNFORMATTED|F|U']
-    record_length: literal.Integer
+    access: typing.Annotated[abc.Terminal, r'SEQUENTIAL|DIRECT|S|D'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+    form: typing.Annotated[abc.Terminal, r'FORMATTED|UNFORMATTED|F|U'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+    record_length: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')

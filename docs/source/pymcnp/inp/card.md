@@ -71,3 +71,11 @@
 ```
 
 [surface subpackage](card/surface)
+
+### `PassThrough` Class
+
+```{eval-rst}
+.. autoclass:: pymcnp.inp.card.PassThrough
+   :members:
+   :inherited-members:
+```

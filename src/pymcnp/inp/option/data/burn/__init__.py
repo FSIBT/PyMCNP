@@ -5,6 +5,7 @@ from .Mat import Mat
 from .Afmin import Afmin
 from .Bopt import Bopt
 from .Matvol import Matvol
+from .Omit import Omit
 from .Nostats import Nostats
 
 __all__ = (
@@ -15,5 +16,6 @@ __all__ = (
     'Afmin',
     'Bopt',
     'Matvol',
+    'Omit',
     'Nostats',
 )

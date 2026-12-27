@@ -1,3 +1,4 @@
+import re
 import abc
 import typing
 
@@ -95,6 +96,15 @@ class Symbol(abc.ABC):
 
         return _from_mcnp_at_by_slice(cls, source, pos)
 
+    @classmethod
+    def _find_starts(cls) -> tuple[re.Pattern, ...] | None:
+        """
+        Finds the patterns one of which must match where the symbol starts, or None if they are not known. ``_starts``
+        keeps them.
+        """
+
+        return None
+
     @abc.abstractmethod
     def to_mcnp(self) -> str:
         """
@@ -112,6 +122,41 @@ class Symbol(abc.ABC):
         """
 
         return self.to_mcnp()
+
+
+# What ``_starts`` found, by symbol; ``Nonterminal`` clears it when a class is created, which may add a form.
+_STARTS: dict[type[Symbol], tuple[re.Pattern, ...] | None] = {}
+
+
+def _starts(kind: type[Symbol]) -> tuple[re.Pattern, ...] | None:
+    """
+    Finds the patterns one of which must match where a symbol starts, e.g., those of the keywords of a card's forms.
+
+    Parameters:
+        kind: Symbol to start.
+
+    Returns:
+        Patterns, or None if they are not known, or if one matches the empty string, so they would not exclude anything.
+    """
+
+    if kind not in _STARTS:
+        starts = kind._find_starts()
+        _STARTS[kind] = None if starts is None or any(start.match('') for start in starts) else tuple(dict.fromkeys(starts))
+    return _STARTS[kind]
+
+
+def _starts_of(kinds: tuple[type[Symbol], ...]) -> tuple[re.Pattern, ...] | None:
+    """
+    Finds the patterns one of which must match where a symbol of one of ``kinds`` starts, as ``_starts`` does.
+    """
+
+    found: list[re.Pattern] = []
+    for kind in kinds:
+        starts = _starts(kind)
+        if starts is None:
+            return None
+        found.extend(starts)
+    return tuple(found)
 
 
 def _from_mcnp_at_by_slice(cls: type[Symbol], source: str, pos: int) -> tuple[typing.Any, int]:
@@ -156,6 +201,15 @@ def _parse_at(kinds: tuple[type[Symbol], ...], source: str, pos: int) -> tuple[S
     error: Error | None = None
     longest: tuple[Symbol, int] | None = None
     for kind in kinds:
+        # Skipping symbols that cannot start here, e.g., nearly all cards for a card's keyword.
+        starts = _STARTS[kind] if kind in _STARTS else _starts(kind)
+        if starts is not None:
+            for start in starts:
+                if start.match(source, pos) is not None:
+                    break
+            else:
+                continue
+
         try:
             parse = kind._from_mcnp_at(source, pos)
 
@@ -163,11 +217,13 @@ def _parse_at(kinds: tuple[type[Symbol], ...], source: str, pos: int) -> tuple[S
             if longest is None or parse[1] > longest[1]:
                 longest = parse
         except Error as err:
-            if error is None:
+            if error is None and kind is kinds[0]:
                 error = err
 
     if longest is None:
-        assert error is not None
+        # The error is that of the first kind, which may have been skipped.
+        if error is None:
+            return kinds[0]._from_mcnp_at(source, pos)
         raise error
     else:
         return longest

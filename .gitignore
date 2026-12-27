@@ -2,6 +2,9 @@ src/version.py
 .ruff_cache
 .testmondata
 
+# Local MCNP inputs collected from GitHub, whose licenses are unknown: never commit them
+/corpus/
+
 # Editor backups
 *~
 \.\#*

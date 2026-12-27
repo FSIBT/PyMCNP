@@ -52,5 +52,5 @@ class Gq(Surface):
         if not (1 <= self.j <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.j=}')
 
-        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999):
+        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999 or -99_999_999 <= self.n <= -1):
             raise abc.Error('Invalid value.', f'{self.n=}')

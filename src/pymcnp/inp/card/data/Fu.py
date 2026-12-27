@@ -20,7 +20,7 @@ class Fu(Data):
     keyword: typing.Annotated[abc.Terminal, r'FU'] = abc.Terminal[r'FU']('FU')
     suffix: literal.Integer
     x: typing.Annotated[abc.Array, literal.Real, None] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
-    nt: typing.Annotated[abc.Terminal, r'NT'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+    nt: typing.Annotated[abc.Terminal, r'NT|T'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     c: typing.Annotated[abc.Terminal, r'C'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
 
     def __post_init__(self) -> None:

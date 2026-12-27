@@ -8,6 +8,13 @@ import dataclasses
 from ... import abc
 from ... import _show
 from .Number import Integer
+from ...abc._blank import BLANK
+
+
+_OPEN = rf'\({BLANK}*'
+_CLOSE = rf'{BLANK}*\)'
+_UNION = rf'{BLANK}*:{BLANK}*'
+_COMPLEMENT = rf'#{BLANK}*'
 
 
 @dataclasses.dataclass
@@ -67,12 +74,12 @@ class _Primary_1(_Primary):
 
 
 class _Complement(_Subexpression):
-    operator: typing.Annotated[abc.Terminal, r'#'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+    operator: typing.Annotated[abc.Terminal, _COMPLEMENT] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     ast: _Primary
 
     def to_show(self, surfaces: dict[str, abc.Visualization], cells: dict[str, abc.Visualization], shapes: abc.Endpoint = _show.pyvista, is_cell: bool = False) -> abc.Visualization:
         # ``#N`` complements cell ``N`` and ``#(...)`` complements the region in parentheses.
-        if self.operator != '#':
+        if self.operator == '':
             return self.ast.to_show(surfaces, cells, shapes, False)
 
         return ~self.ast.to_show(surfaces, cells, shapes, isinstance(self.ast, _Primary_1))
@@ -109,14 +116,14 @@ class _Union(_Subexpression):
 
 
 class _IntersectionPrime_0(_IntersectionPrime):
-    operator: typing.Annotated[abc.Terminal, r' *(?:\$.+)?\n {1,5} *| +&(?: *\$.*)?\n +| +'] = abc.Terminal[r' *(?:\$.+)?\n {1,5} *| +&(?: *\$.*)?\n +| +'](' ')
+    operator: typing.Annotated[abc.Terminal, rf'{BLANK}+'] = abc.Terminal[rf'{BLANK}+'](' ')
     ast: _Intersection
 
 
 class _IntersectionPrime_1(_IntersectionPrime):
-    operator_left: typing.Annotated[abc.Terminal, r'\('] = abc.Terminal[r'\(']('(')
-    ast: _Union
-    operator_right: typing.Annotated[abc.Terminal, r'\)'] = abc.Terminal[r'\)'](')')
+    # Nothing needs to separate a parenthesis or a complement from its neighbors, e.g., ``(1:2)(3:4)-5#6``.
+    operator: typing.Annotated[abc.Terminal, r'(?<=\))|(?=[(#])']
+    ast: _Intersection
 
 
 class _IntersectionPrime_2(_IntersectionPrime):
@@ -124,7 +131,7 @@ class _IntersectionPrime_2(_IntersectionPrime):
 
 
 class _UnionPrime_0(_UnionPrime):
-    operator: typing.Annotated[abc.Terminal, r' *: *'] = abc.Terminal[r' *: *'](':')
+    operator: typing.Annotated[abc.Terminal, _UNION] = abc.Terminal[_UNION](':')
     ast: _Union
 
 
@@ -133,9 +140,9 @@ class _UnionPrime_1(_UnionPrime):
 
 
 class _Primary_0(_Primary):
-    operator_left: typing.Annotated[abc.Terminal, r'\('] = abc.Terminal[r'\(']('(')
+    operator_left: typing.Annotated[abc.Terminal, _OPEN] = abc.Terminal[_OPEN]('(')
     ast: _Union
-    operator_right: typing.Annotated[abc.Terminal, r'\)'] = abc.Terminal[r'\)'](')')
+    operator_right: typing.Annotated[abc.Terminal, _CLOSE] = abc.Terminal[_CLOSE](')')
 
     def to_show(self, surfaces: dict[str, abc.Visualization], cells: dict[str, abc.Visualization], shapes: abc.Endpoint = _show.pyvista, is_cell: bool = False) -> abc.Visualization:
         """

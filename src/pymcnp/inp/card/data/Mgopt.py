@@ -23,11 +23,11 @@ class Mgopt(Data):
     keyword: typing.Annotated[abc.Terminal, r'MGOPT'] = abc.Terminal[r'MGOPT']('MGOPT')
     mcal: typing.Annotated[abc.Terminal, r'F|A']
     igm: literal.Integer
-    iplt: literal.Integer | literal.Jump | typing.Annotated[abc.Terminal, r''] = literal.Jump('J')
-    isb: literal.Integer | literal.Jump | typing.Annotated[abc.Terminal, r''] = literal.Jump('J')
-    icw: literal.Integer | literal.Jump | typing.Annotated[abc.Terminal, r''] = literal.Jump('J')
-    fnw: literal.Integer | literal.Jump | typing.Annotated[abc.Terminal, r''] = literal.Jump('J')
-    rim: literal.Integer | literal.Jump | typing.Annotated[abc.Terminal, r''] = literal.Jump('J')
+    iplt: literal.Integer | literal.Jump | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+    isb: literal.Integer | literal.Jump | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+    icw: literal.Integer | literal.Jump | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+    fnw: literal.Integer | literal.Jump | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
+    rim: literal.Integer | literal.Jump | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
 
     def __post_init__(self) -> None:
         """
@@ -36,6 +36,11 @@ class Mgopt(Data):
         Raises:
             Error: Invalid value.
         """
+
+        entries = [self.iplt, self.isb, self.icw, self.fnw, self.rim]
+        if '' in entries and any(entry != '' for entry in entries[entries.index('') :]):
+            # MCNP takes no jumps on this card, so an entry needs the ones before it.
+            raise abc.Error('Invalid value.', f'{entries=}')
 
         if isinstance(self.iplt, literal.Integer) and self.iplt not in {0, 1, 2}:
             raise abc.Error('Invalid value.', f'{self.iplt=}')

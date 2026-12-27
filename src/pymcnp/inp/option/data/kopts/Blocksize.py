@@ -15,7 +15,7 @@ class Blocksize(Kopts):
         ncy: blocksize kopts data option ``ncy`` parameter.
     """
 
-    keyword: typing.Annotated[abc.Terminal, r'BLOCKSIZE'] = abc.Terminal[r'BLOCKSIZE']('BLOCKSIZE')
+    keyword: typing.Annotated[abc.Terminal, r'BLOCKSIZE|BOCKSIZE'] = abc.Terminal[r'BLOCKSIZE|BOCKSIZE']('BLOCKSIZE')
     equals: typing.Annotated[abc.Terminal, r'='] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     ncy: literal.Integer
 

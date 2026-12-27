@@ -1,3 +1,5 @@
+__lazy_modules__ = ['numpy']
+
 import typing
 
 import numpy
@@ -15,6 +17,7 @@ class Ell(Surface):
     Attributes:
         prefix: ell surface card ``prefix`` parameter.
         j: ell surface card ``j`` parameter.
+        n: ell surface card ``n`` parameter, the number of a ``TR`` card.
         keyword: ell surface card ``r'ELL'`` symbol.
         v1x: ell surface card ``v1x`` parameter.
         v1y: ell surface card ``v1y`` parameter.
@@ -27,6 +30,7 @@ class Ell(Surface):
 
     prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     j: literal.Integer
+    n: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: (
         typing.Annotated[abc.Terminal, r'P']
         | typing.Annotated[abc.Terminal, r'PX']
@@ -86,6 +90,9 @@ class Ell(Surface):
 
         if not (1 <= self.j <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.j=}')
+
+        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999):
+            raise abc.Error('Invalid value.', f'{self.n=}')
 
     def to_show(self, shapes: abc.Endpoint = _show.pyvista) -> abc.Visualization:
         """

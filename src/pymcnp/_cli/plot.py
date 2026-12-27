@@ -19,6 +19,8 @@ Exit codes:
          plotted if it is in the part PyMCNP parsed.
 """
 
+__lazy_modules__ = ['matplotlib.pyplot', 'matplotlib.backends.backend_pdf']
+
 import sys
 import pathlib
 

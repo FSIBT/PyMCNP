@@ -1,3 +1,5 @@
+__lazy_modules__ = ['numpy', 'pandas', 'matplotlib.pyplot', 'matplotlib.figure', 'matplotlib.backends.backend_pdf']
+
 import typing
 import pathlib
 import dataclasses
@@ -10,9 +12,6 @@ import matplotlib.backends.backend_pdf
 
 from . import abc
 from .Outp import Outp
-
-
-matplotlib.pyplot.rcParams['figure.max_open_warning'] = 0
 
 
 @dataclasses.dataclass
@@ -77,7 +76,9 @@ class Plot(abc.Utility):
         subtallies = tally.groupby(list(names))
 
         for idents, subtally in subtallies:
-            fig, ax = matplotlib.pyplot.subplots()
+            # A tally may have more figures than matplotlib warns about.
+            with matplotlib.pyplot.rc_context({'figure.max_open_warning': 0}):
+                fig, ax = matplotlib.pyplot.subplots()
 
             edges = self._edges(subtally['bins'])
             ax.errorbar(

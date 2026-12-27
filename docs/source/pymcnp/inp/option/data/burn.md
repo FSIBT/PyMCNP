@@ -65,3 +65,11 @@
    :members:
    :inherited-members:
 ```
+
+### `Omit` Class
+
+```{eval-rst}
+.. autoclass:: pymcnp.inp.option.data.burn.Omit
+   :members:
+   :inherited-members:
+```

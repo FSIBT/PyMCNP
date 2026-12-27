@@ -208,7 +208,7 @@ class Test_Check_Problems:
 
     def test_card_parsed_to_its_end(self) -> None:
         # A card that parses only in part, here up to an indented ``c`` in a continuation line, is the problem.
-        problems = pymcnp.Check(FILES / 'valid_39.inp').problems()
+        problems = pymcnp.Check(FILES / 'invalid_39.inp').problems()
 
         assert [(problem.line, problem.kind) for problem in problems] == [(66, 'warning')]
         assert "Expected end of card at 'c'" in problems[0].message

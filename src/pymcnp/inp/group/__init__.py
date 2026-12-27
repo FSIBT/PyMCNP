@@ -21,6 +21,7 @@ from .EspltEntry import EspltEntry
 from .TspltEntry import TspltEntry
 from .Dxtran import Dxtran
 from .ParenthesizedIntegers import ParenthesizedIntegers
+from .ParenthesizedReals import ParenthesizedReals
 
 __all__ = (
     'Rotation',
@@ -46,4 +47,5 @@ __all__ = (
     'TspltEntry',
     'Dxtran',
     'ParenthesizedIntegers',
+    'ParenthesizedReals',
 )

@@ -1,3 +1,5 @@
+__lazy_modules__ = ['numpy']
+
 import typing
 
 import numpy
@@ -16,6 +18,7 @@ class Box(Surface):
     if typing.TYPE_CHECKING:
         prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
         j: literal.Integer
+        n: literal.Integer | typing.Annotated[abc.Terminal, r'']
         keyword: typing.Annotated[abc.Terminal, r'BOX']
         vx: literal.Real
         vy: literal.Real
@@ -35,6 +38,7 @@ class Box_0(Box):
     Attributes:
         prefix: box surface card ``prefix`` parameter.
         j: box surface card ``j`` parameter.
+        n: box surface card ``n`` parameter, the number of a ``TR`` card.
         keyword: box surface card ``r'BOX'`` symbol.
         vx: box surface card ``vx`` parameter.
         vy: box surface card ``vy`` parameter.
@@ -52,6 +56,7 @@ class Box_0(Box):
 
     prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     j: literal.Integer
+    n: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: typing.Annotated[abc.Terminal, r'BOX'] = abc.Terminal[r'BOX']('BOX')
     vx: literal.Real
     vy: literal.Real
@@ -76,6 +81,9 @@ class Box_0(Box):
 
         if not (1 <= self.j <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.j=}')
+
+        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999):
+            raise abc.Error('Invalid value.', f'{self.n=}')
 
         a1 = numpy.array((float(self.a1x), float(self.a1y), float(self.a1z)))
         a2 = numpy.array((float(self.a2x), float(self.a2y), float(self.a2z)))
@@ -117,6 +125,7 @@ class Box_1(Box):
     Attributes:
         prefix: box surface card ``prefix`` parameter.
         j: box surface card ``j`` parameter.
+        n: box surface card ``n`` parameter, the number of a ``TR`` card.
         keyword: box surface card ``r'BOX'`` symbol.
         vx: box surface card ``vx`` parameter.
         vy: box surface card ``vy`` parameter.
@@ -131,6 +140,7 @@ class Box_1(Box):
 
     prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     j: literal.Integer
+    n: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: typing.Annotated[abc.Terminal, r'BOX'] = abc.Terminal[r'BOX']('BOX')
     vx: literal.Real
     vy: literal.Real
@@ -152,6 +162,9 @@ class Box_1(Box):
 
         if not (1 <= self.j <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.j=}')
+
+        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999):
+            raise abc.Error('Invalid value.', f'{self.n=}')
 
         a1 = numpy.array((float(self.a1x), float(self.a1y), float(self.a1z)))
         a2 = numpy.array((float(self.a2x), float(self.a2y), float(self.a2z)))

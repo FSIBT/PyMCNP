@@ -12,6 +12,7 @@ class Arb(Surface):
     Attributes:
         prefix: arb surface card ``prefix`` parameter.
         j: arb surface card ``j`` parameter.
+        n: arb surface card ``n`` parameter, the number of a ``TR`` card.
         keyword: arb surface card ``r'ARB'`` symbol.
         ax: arb surface card ``ax`` parameter.
         ay: arb surface card ``ay`` parameter.
@@ -42,6 +43,7 @@ class Arb(Surface):
 
     prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     j: literal.Integer
+    n: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: typing.Annotated[abc.Terminal, r'ARB'] = abc.Terminal[r'ARB']('ARB')
     ax: literal.Real
     ay: literal.Real
@@ -79,3 +81,6 @@ class Arb(Surface):
 
         if not (1 <= self.j <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.j=}')
+
+        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999):
+            raise abc.Error('Invalid value.', f'{self.n=}')

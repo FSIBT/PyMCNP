@@ -3,6 +3,7 @@ import typing
 import dataclasses
 
 from .. import abc
+from ..abc._blank import BLANK
 from ._shorthand import _expand_card
 
 
@@ -11,7 +12,7 @@ class CardSpace(abc.Terminal):
     Represents spaces for parameters.
     """
 
-    _pattern = re.compile(r'( *(?:\$.+)?\n {1,5} *| +&(?: *\$.*)?\n *|\n {1,5} *| +)', re.IGNORECASE)
+    _pattern = re.compile(rf'({BLANK})', re.IGNORECASE)
     _default = ' '
 
 
@@ -41,17 +42,5 @@ class Card(abc.Nonterminal):
 
         return super().from_mcnp(_expand_card(source))
 
-    @classmethod
-    def _from_mcnp_at(cls, source: str, pos: int) -> tuple[typing.Self, int]:
-        """
-        Compiles card text at positions into cards, without expanding shorthands: ``Inp`` expands a whole file first.
-
-        Parameters:
-            source: Source string to compile.
-            pos: Position in ``source`` to compile at.
-
-        Returns:
-            Card corresponding to ``source`` at ``pos`` and the position where it ends.
-        """
-
-        return super()._from_mcnp_at(source, pos)
+    # Parsing by position does not expand shorthands: ``Inp`` expands a whole file first.
+    _from_mcnp_at = abc.Nonterminal.__dict__['_from_mcnp_at']

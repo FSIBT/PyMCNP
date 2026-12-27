@@ -17,4 +17,4 @@ class Matvol(Burn):
 
     keyword: typing.Annotated[abc.Terminal, r'MATVOL'] = abc.Terminal[r'MATVOL']('MATVOL')
     equals: typing.Annotated[abc.Terminal, r'='] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
-    v: literal.Real
+    v: typing.Annotated[abc.Array, literal.Real, None]

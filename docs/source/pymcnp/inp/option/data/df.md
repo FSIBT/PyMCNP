@@ -25,3 +25,11 @@
    :members:
    :inherited-members:
 ```
+
+### `Interpolation` Class
+
+```{eval-rst}
+.. autoclass:: pymcnp.inp.option.data.df.Interpolation
+   :members:
+   :inherited-members:
+```

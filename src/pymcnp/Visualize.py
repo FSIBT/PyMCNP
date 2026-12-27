@@ -1,3 +1,5 @@
+__lazy_modules__ = ['numpy', 'pyvista']
+
 import pathlib
 import dataclasses
 

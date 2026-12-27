@@ -44,7 +44,8 @@ with the same content, since dataclass equality compares the classes; compare `t
 Cards are found with `Inp.cell_cards(number, material, density, kind)`, `Inp.surface_cards(number, kind)` and
 `Inp.data_cards(kind)`, which return tuples of the cards themselves, so edits change the input, e.g.,
 `inp.surface_cards(99)[0].r = 600`. `scan(**parameters)` and `scan_with(values, apply)` yield independent copies for
-parameter scans. `to_mcnp` wraps lines longer than 80 columns, since MCNP rejects data past column 80.
+parameter scans. `to_mcnp` wraps lines longer than 80 columns, since MCNP 6.1 rejects data past column 80;
+`to_mcnp('6.3')` and `to_file(path, '6.3')` wrap at the 128 columns MCNP 6.3 reads.
 
 The keys of `scan` are fields or settable properties, e.g., `inp.scan(nps=[10**4, 10**5])`, or paths into the input
 for nested values: dotted attributes and integer indices, e.g., `inp.scan(**{'surfaces[99].r': [5, 10]})`; with
@@ -142,10 +143,10 @@ overridable methods for filtering data, and `PtracProcessor` has overridable met
 ### `Check` Class
 
 `Check(path)` checks and fixes an MCNP input file: `problems()` returns `Problem(line, kind, message)` entries (lines
-wider than 80 columns are errors, a card PyMCNP cannot parse is a warning), `check()` yields the unified diff (using `difflib`)
+wider than 80 columns, or 128 with `target_version='6.3'`, are errors, a card PyMCNP cannot parse is a warning), `check()` yields the unified diff (using `difflib`)
 between the file and its reformatted version, and `fix()` rewrites the file, or `fix(output)` writes the fixed file to `output` and leaves the file as it is; both
 raise `abc.Error` and write nothing if PyMCNP cannot parse the file completely. The command line equivalent is
-`pymcnp check [--diff] [--fix [--output=<file>]] <inp>`.
+`pymcnp check [--diff] [--fix [--output=<file>]] [--target-version=<version>] <inp>`.
 
 ```{eval-rst}
 .. autoclass:: pymcnp.Check

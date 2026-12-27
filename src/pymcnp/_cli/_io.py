@@ -217,15 +217,16 @@ def partly_parsed(path: pathlib.Path | str, remainder: str, unit: str = 'card') 
         lines = text.split('\n')
         found = _unparseable_card(lines)
         if found is not None:
-            number = found[0]
+            number = found.number
             first = lines[number - 1].strip()
     elif text.endswith(remainder):
         # The remainder starts where parsing stopped: count the lines before it.
         number = text.count('\n', 0, len(text) - len(remainder)) + skip + 1
 
     where = f', line {number}' if number is not None else ''
+    hint = ' If the card is correct, --pass-through of "pymcnp check" and "pymcnp run" copies it unchanged.' if unit == 'card' else ''
 
-    warning(f'{path}{where}: PyMCNP cannot parse the {unit} "{first}", so it and every {unit} after it are missing.')
+    warning(f'{path}{where}: PyMCNP cannot parse the {unit} "{first}", so it and every {unit} after it are missing.{hint}')
     return True
 
 
@@ -276,8 +277,7 @@ def read(path: pathlib.Path, parse: typing.Callable[[pathlib.Path], T], unit: st
     except abc.Error as err:
         # Errors of the grammar have a stack; others, e.g., two cells with one number, are not about one card.
         if unit == 'card' and err.stack and (found := _unparseable_card(abc._text.read_text(path, warn=False).split('\n'))) is not None:
-            number, card_err = found
-            fail(f'{path}, line {number}: PyMCNP cannot parse this card: {str(card_err).splitlines()[0]} Nothing is read; fix the card and check the file with "pymcnp check".', PARTLY_PARSED)
+            fail(f'{path}, line {found.number}: PyMCNP cannot parse this card: {str(found.error).splitlines()[0]} Nothing is read; fix the card and check the file with "pymcnp check".', PARTLY_PARSED)
         fail(f'{path}: PyMCNP cannot parse this file: {" ".join(str(err).split())}', PARTLY_PARSED)
 
 

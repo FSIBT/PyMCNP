@@ -1,3 +1,5 @@
+__lazy_modules__ = ['numpy']
+
 import typing
 
 import numpy
@@ -16,6 +18,7 @@ class Rec(Surface):
     if typing.TYPE_CHECKING:
         prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
         j: literal.Integer
+        n: literal.Integer | typing.Annotated[abc.Terminal, r'']
         keyword: typing.Annotated[abc.Terminal, r'REC']
         vx: literal.Real
         vy: literal.Real
@@ -36,6 +39,7 @@ class Rec_0(Rec):
     Attributes:
         prefix: rec surface card ``prefix`` parameter.
         j: rec surface card ``j`` parameter.
+        n: rec surface card ``n`` parameter, the number of a ``TR`` card.
         keyword: rec surface card ``r'REC'`` symbol.
         vx: rec surface card ``vx`` parameter.
         vy: rec surface card ``vy`` parameter.
@@ -53,6 +57,7 @@ class Rec_0(Rec):
 
     prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     j: literal.Integer
+    n: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: typing.Annotated[abc.Terminal, r'REC'] = abc.Terminal[r'REC']('REC')
     vx: literal.Real
     vy: literal.Real
@@ -77,6 +82,9 @@ class Rec_0(Rec):
 
         if not (1 <= self.j <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.j=}')
+
+        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999):
+            raise abc.Error('Invalid value.', f'{self.n=}')
 
         h = numpy.array((float(self.h1), float(self.h2), float(self.h3)))
         v1 = numpy.array((float(self.v1x), float(self.v1y), float(self.v1z)))
@@ -117,6 +125,7 @@ class Rec_1(Rec):
     Attributes:
         prefix: rec surface card ``prefix`` parameter.
         j: rec surface card ``j`` parameter.
+        n: rec surface card ``n`` parameter, the number of a ``TR`` card.
         keyword: rec surface card ``r'REC'`` symbol.
         vx: rec surface card ``vx`` parameter.
         vy: rec surface card ``vy`` parameter.
@@ -132,6 +141,7 @@ class Rec_1(Rec):
 
     prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     j: literal.Integer
+    n: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: typing.Annotated[abc.Terminal, r'REC'] = abc.Terminal[r'REC']('REC')
     vx: literal.Real
     vy: literal.Real
@@ -154,6 +164,9 @@ class Rec_1(Rec):
 
         if not (1 <= self.j <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.j=}')
+
+        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999):
+            raise abc.Error('Invalid value.', f'{self.n=}')
 
         h = numpy.array((float(self.h1), float(self.h2), float(self.h3)))
         v1 = numpy.array((float(self.v1x), float(self.v1y), float(self.v1z)))

@@ -1,3 +1,5 @@
+__lazy_modules__ = ['pandas', 'pyarrow', 'pyarrow.parquet']
+
 import pathlib
 
 import pandas

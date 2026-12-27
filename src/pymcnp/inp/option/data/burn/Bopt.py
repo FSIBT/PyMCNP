@@ -21,7 +21,7 @@ class Bopt(Burn):
     equals: typing.Annotated[abc.Terminal, r'='] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     b1: literal.Real
     b2: literal.Real
-    b3: literal.Integer
+    b3: literal.Integer | literal.Real | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
 
     def __post_init__(self) -> None:
         """
@@ -31,5 +31,5 @@ class Bopt(Burn):
             Error: Invalid value.
         """
 
-        if self.b3 not in {0, -1, 1}:
+        if self.b3 != '' and self.b3 not in {0, -1, 1}:
             raise abc.Error('Invalid value.', f'{self.b3=}')

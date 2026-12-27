@@ -145,3 +145,11 @@
    :members:
    :inherited-members:
 ```
+
+### `Phl` Class
+
+```{eval-rst}
+.. autoclass:: pymcnp.inp.option.data.ft.Phl
+   :members:
+   :inherited-members:
+```

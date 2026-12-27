@@ -12,7 +12,7 @@ class Ic(Df):
     Attributes:
         keyword: ic df data option ``r'IC'`` symbol.
         equals: ic df data option ``r'='`` symbol.
-        value: ic df data option ``value`` parameter.
+        value: ic df data option ``value`` parameter, a built-in dose factor. MCNP 6.3 has none but 99.
     """
 
     keyword: typing.Annotated[abc.Terminal, r'IC'] = abc.Terminal[r'IC']('IC')
@@ -27,5 +27,5 @@ class Ic(Df):
             Error: Invalid value.
         """
 
-        if isinstance(self.value, literal.Integer) and self.value != 99:
+        if isinstance(self.value, literal.Integer) and self.value not in {10, 20, 31, 32, 33, 34, 35, 40, 99}:
             raise abc.Error('Invalid value.', f'{self.value=}')

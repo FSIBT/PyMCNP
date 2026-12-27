@@ -5,6 +5,7 @@ Usage:
 Options:
     -c --command=<command>        MCNP command to run (default: mcnp6, found on PATH).
     -p --path=<path>              Directory for the runs (default: the current directory).
+    --pass-through                Copy data cards PyMCNP cannot parse unchanged, with a warning.
 
 Each input runs in its own directory, <path>/pymcnp-<timestamp>/run-0000N/.
 
@@ -38,7 +39,7 @@ def main() -> None:
     command = args['--command'] if args['--command'] else 'mcnp6'
 
     # Reading input file.
-    parses = [(file, *_io.read(file, Inp.from_file, 'card')) for file in map(pathlib.Path, args['<inp>'])]
+    parses = [(file, *_io.read(file, lambda path: Inp.from_file(path, pass_through=args['--pass-through']), 'card')) for file in map(pathlib.Path, args['<inp>'])]
 
     # Running a partly parsed input would run another problem, so run nothing.
     if [file for file, _, remainder in parses if _io.partly_parsed(file, remainder)]:

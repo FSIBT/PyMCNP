@@ -7,6 +7,7 @@ from .Cell import Cell_2
 from .Surface import Surface
 from .Data import Data
 from .Comment import Comment
+from .PassThrough import PassThrough
 
 __all__ = (
     'Cell',
@@ -18,4 +19,5 @@ __all__ = (
     'surface',
     'data',
     'Comment',
+    'PassThrough',
 )

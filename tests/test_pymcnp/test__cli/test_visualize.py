@@ -65,7 +65,7 @@ def test_main_invalid(monkeypatch) -> None:
     with pytest.raises(SystemExit) as error:
         visualize.main()
     assert error.value.code == 3
-    monkeypatch.setattr(sys, 'argv', ['pymcnp', 'visualize', str(FILES / 'inp' / 'valid_41.inp')])
+    monkeypatch.setattr(sys, 'argv', ['pymcnp', 'visualize', str(FILES / 'inp' / 'invalid_41.inp')])
     with pytest.raises(SystemExit) as error:
         visualize.main()
     assert error.value.code == 1

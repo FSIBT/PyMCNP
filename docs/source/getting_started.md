@@ -35,8 +35,8 @@ Every parser returns a pair `(object, remainder)`. The remainder is the text PyM
 card it does not understand. An empty remainder means the whole file was read, so check it every time. In an input
 file, a cell or surface card PyMCNP does not understand raises `pymcnp.abc.Error` instead, and `pymcnp check` names
 its line. MCNP has many
-options and PyMCNP does not cover all of them yet; when it stops on a valid file, please
-[report it](https://github.com/FSIBT/PyMCNP/issues). For OUTP files, a tally in a layout PyMCNP cannot parse yet leaves
+options and PyMCNP does not cover all of them yet; when it stops on a valid file, you can
+[copy the card unchanged](#cards-pymcnp-cannot-parse), and please [report it](https://github.com/FSIBT/PyMCNP/issues). For OUTP files, a tally in a layout PyMCNP cannot parse yet leaves
 no remainder; instead PyMCNP issues a warning (`pymcnp.abc.Warning`, "Tally not parsed.") that names the tally. So
 `pymcnp convert`, and `pymcnp plot` of a parsed tally, exit 0 with that warning, while `pymcnp plot` of the tally
 that did not parse exits 3.
@@ -66,7 +66,8 @@ of an MCNP run of it.
 
 ## 3. Check an Input
 
-`pymcnp check` tells you whether PyMCNP can read an input and whether its lines fit MCNP's 80 columns:
+`pymcnp check` tells you whether PyMCNP can read an input and whether its lines fit MCNP 6.1's 80 columns (for MCNP 6.3, which reads
+128, see [MCNP versions](#mcnp-versions)):
 
     pymcnp check example_00.inp
 
@@ -115,6 +116,29 @@ Output:
 changing a field changes the input. `inp.scan(...)` and `inp.scan_with(...)` make one copy of the input per parameter
 value for a parameter scan ([example](examples/do.md)). The written file is equivalent to the original, not identical:
 PyMCNP writes shorthands such as `511i` as explicit values and wraps long lines.
+
+(cards-pymcnp-cannot-parse)=
+### Cards PyMCNP Cannot Parse
+
+If a data card is valid MCNP input but PyMCNP cannot parse it, read the file with `pass_through=True`:
+
+```python
+inp, rest = pymcnp.Inp.from_file('model.inp', pass_through=True)
+```
+
+PyMCNP then copies the card unchanged, as an `inp.card.PassThrough`, issues a warning that names its line, and parses
+the cards after it. You can still change everything else, e.g., the size of a sphere, a density or `nps`, and use `scan`.
+Two limits follow from PyMCNP not knowing what the card means:
+
+* **Numbers must stay.** The card may refer to cells, surfaces, materials, transformations, tallies or distributions by
+  number, or list one value per cell. If one of those numbers is gone, or cells were added, removed or reordered,
+  `to_mcnp` and `to_file` raise `pymcnp.abc.Error` instead of writing an input that means something else. New surfaces,
+  materials and tallies are fine.
+* **Its values are not updated.** If the card holds a position or a mesh and you move the object it belongs to, change
+  the card's `text` yourself. PyMCNP cannot detect this.
+
+The warning also appears for a misspelled card, so read it. Cell and surface cards must always parse. The command line
+has the same option: `pymcnp check --fix --pass-through model.inp`.
 
 ## 5. Look at the Geometry
 

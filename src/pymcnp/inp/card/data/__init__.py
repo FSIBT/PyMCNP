@@ -107,6 +107,7 @@ from .Fip import Fip
 from .Fic import Fic
 from .Fcl import Fcl
 from .F import F_2
+from .F import F_3
 from .F import F_1
 from .F import F_0
 from .Ext import Ext
@@ -143,6 +144,8 @@ from .De import De
 from .Dd import Dd
 from .Cm import Cm
 from .Cf import Cf
+from .Sd import Sd
+from .Xs import Xs
 from .U import U
 from .T import T
 from .M import M
@@ -231,6 +234,7 @@ __all__ = (
     'F_0',
     'F_1',
     'F_2',
+    'F_3',
     'Fip',
     'Fir',
     'Fic',
@@ -250,6 +254,8 @@ __all__ = (
     'Tm',
     'Cm',
     'Cf',
+    'Sd',
+    'Xs',
     'Sf',
     'Fs',
     'Fu',

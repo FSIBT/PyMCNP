@@ -5,10 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.2.0] - 2026-12-27
+
+### Added
+- `pymcnp check --pass-through`, `pymcnp run --pass-through`, `Check(path, pass_through=True)` and `Inp.from_file(path, pass_through=True)` copy data cards PyMCNP cannot parse unchanged, with a warning for each, and parse the cards after them. Such a card is an `inp.card.PassThrough`. An input that holds one is not written if its numbering changed, e.g., a renumbered surface or a removed cell, since the card may refer to the old numbers. Without the option, nothing changes: parsing stops at the card.
+- The `sd` and `xs` data cards, `+F6` without a particle (`inp.card.data.F_3`), `*F` tallies, the `omit` option of `burn`, `phl` and the entries of `cap` of `ft`, `LOG`/`LIN` anywhere among the options of `df`, and its built-in dose factors `ic=10`, 20, 31-35 and 40, which MCNP 6.1 has and MCNP 6.3 rejects.
+- Macrobodies with a transformation, e.g., `1 5 rpp ...` (field `n`), periodic surfaces (a negative `n`), and reflecting planes through three points. `Visualize` ignores transformations, as it did for the other surfaces.
+- Tally number 0, the default for all tallies, on `c`, `cm`, `de`, `df`, `em`, `fm`, `fq`, `fs` and `tm`; particle designators such as `e4:n`, which MCNP ignores; `T` as well as `NT` on `e`, `t` and `fu`; negative and real `fs` entries.
+- Tabs, which count up to the next multiple of 8 columns; numbers such as `1.5D3` and `6.1063-2`; ZAIDs such as `92234.`; geometry without blanks around parentheses, e.g., `(1:2)(3:4)-5#6`.
+- `pymcnp check --target-version=6.3`, for files that need not run in MCNP 6.1: lines may have 128 columns instead of 80, and the dose factors built into `df`, which MCNP 6.3 no longer has, are errors. `target-version` in the `[tool.pymcnp]` table of a `pyproject.toml` sets it for a project. In Python: `Check(path, target_version='6.3')`, `Inp.to_mcnp('6.3')` and `Inp.to_file(path, '6.3')`. The default stays 6.1.
+- `pymcnp lsp`, a language server for editors such as Neovim, Helix and Emacs: it marks wide lines and every card PyMCNP cannot parse, and formats the file. See the CLI documentation for the editor settings.
 
 ### Changed
+- Inputs parse 2 to 3 times faster: cards whose keyword cannot match are no longer tried.
+- With Python 3.15 or newer, `import pymcnp` and the `pymcnp` commands load numpy, pandas, pyarrow, matplotlib, PyVista and molmass only when they are used, so they start faster; older versions of Python load them at once, as before.
+- Shorthands between integers stay integers if the steps are, e.g., `f4:n 1 2i 4` is written `1 2 3 4`, not `1.0 2.0 3.0 4.0`.
 - The documentation dependencies moved from the `docs` extra to a `docs` dependency group (Python 3.13 or newer): `uv sync --group docs` instead of `pip install pymcnp[docs]`.
+
+### Fixed
+- `import pymcnp` set matplotlib's `figure.max_open_warning` to 0 for the whole program; `Plot` now sets it only while it creates its figures.
+- A multigroup table after a number, e.g., `8016.01m` in `m1 1001.01m 1.0 8016.01m 1.0`, was read as the shorthand `xM` and written as the number 8016.01, without a warning. On `m`, `mx`, `xs`, `drxs` and `pikmt` cards such an entry is now a table.
+- `mgopt` was padded with jumps, which MCNP rejects.
+- Comment cards and lines with only a `$` comment inside a card, blanks after `&`, an empty title card, and a `$` comment behind the names of a vertical block failed to parse.
+- Shorthands (`nR`, `nI`, `nJ`, `nLOG`, `xM`) at the start of a continuation line, after several blanks, without `n`, e.g., `5 r`, or after `=`, e.g., `time=5 3r`, were not expanded.
 
 ## [1.1.0] - 2026-11-27
 

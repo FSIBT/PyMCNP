@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = ['numpy', 'pyvista']
+
 import math
 import typing
 import dataclasses

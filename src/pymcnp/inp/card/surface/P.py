@@ -1,3 +1,5 @@
+__lazy_modules__ = ['numpy']
+
 import typing
 
 import numpy
@@ -54,7 +56,7 @@ class P_0(P):
         if not (1 <= self.j <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.j=}')
 
-        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999):
+        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999 or -99_999_999 <= self.n <= -1):
             raise abc.Error('Invalid value.', f'{self.n=}')
 
     def to_show(self, shapes: abc.Endpoint = _show.pyvista) -> abc.Visualization:
@@ -78,6 +80,7 @@ class P_1(P):
     Represents p surface cards, form #1.
 
     Attributes:
+        prefix: p surface card ``prefix`` parameter.
         j: p surface card ``j`` parameter.
         n: p surface card ``n`` parameter.
         keyword: p surface card ``r'P'`` symbol.
@@ -92,6 +95,7 @@ class P_1(P):
         z3: p surface card ``z3`` parameter.
     """
 
+    prefix: typing.Annotated[abc.Terminal, r'[+*]'] | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     j: literal.Integer
     n: literal.Integer | typing.Annotated[abc.Terminal, r''] = abc.Terminal[r'']('')
     keyword: typing.Annotated[abc.Terminal, r'P'] = abc.Terminal[r'P']('P')
@@ -116,7 +120,7 @@ class P_1(P):
         if not (1 <= self.j <= 99_999_999):
             raise abc.Error('Invalid value.', f'{self.j=}')
 
-        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999):
+        if isinstance(self.n, literal.Integer) and not (1 <= self.n <= 999 or -99_999_999 <= self.n <= -1):
             raise abc.Error('Invalid value.', f'{self.n=}')
 
     def to_show(self, shapes: abc.Endpoint = _show.pyvista) -> abc.Visualization:

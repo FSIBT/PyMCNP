@@ -1,7 +1,6 @@
 import sys
 import pathlib
 
-import numpy
 import pytest
 
 import pymcnp
@@ -66,7 +65,7 @@ class Test_Inp(classes.Test_FromFile):
 
         # Testing insert horizontal format preprocessing.
         inp, source = pymcnp.Inp.from_mcnp('Hello\n1 0 -1\n\n1 SO 1\n\nsi1 0 2i 3\nnps 10\n')
-        assert inp.data[0].to_mcnp() == 'si1 0.0 1.0 2.0 3.0'
+        assert inp.data[0].to_mcnp() == 'si1 0 1 2 3'
 
         # Testing logarithmic insert horizontal format preprocessing.
         inp, source = pymcnp.Inp.from_mcnp('Hello\n1 0 -1\n\n1 SO 1\n\nsi1 1 2ilog 100\nnps 10\n')
@@ -336,7 +335,7 @@ class Test_VerticalFormat:
             'SI2 0 20000',
             'SP2 0 1',
             'F4:n 200',
-            'T4 ' + ' '.join(str(value) for value in numpy.linspace(0, 20000, 101)),
+            'T4 ' + ' '.join(str(value) for value in range(0, 20001, 200)),
         ]
         assert cards[start + 6 :] == ([] if name == 'valid_36.inp' else ['E4 0 5 14'])
         assert str(inp.other).strip() == ''
@@ -419,7 +418,7 @@ def test_continuation_after_dollar_comment(cell, data, cards) -> None:
 _BASE = 'title\n1 0 -1 imp:n=1\n2 0 1 imp:n=0\n\n1 so 5\n\n'
 
 
-@pytest.mark.parametrize('card', ['f4:n 1 [1]', 'df4 iu=1 ic=10', 'zzz 10', 'f4:p (11<16[-10:10 -10:10 -10:10]<17)'])
+@pytest.mark.parametrize('card', ['f4:n 1 [1]', 'df4 iu=1 ic=11', 'zzz 10', 'f4:p (11<16[-10:10 -10:10 -10:10]<17)'])
 def test_data_card_that_does_not_parse_is_the_remainder(card) -> None:
     # A data card PyMCNP cannot parse, even one that parses in part, ends parsing: it and every card after it are the remainder.
     inp, remainder = pymcnp.Inp.from_mcnp(_BASE + 'mode n\n' + card + '\nnps 10\n')
@@ -469,7 +468,7 @@ class Test_Message:
     SOURCE = 'title\n1 0 -1 imp:n=1\n2 0 1 imp:n=0\n\n1 so 1\n\nnps 5 $ 2r\n'
 
     def test_fixture(self) -> None:
-        inp, remainder = pymcnp.Inp.from_file(PATH / 'valid_44.inp')
+        inp, remainder = pymcnp.Inp.from_file(PATH / 'invalid_44.inp')
 
         assert remainder == ''
         assert inp.message == 'MESSAGE: outp=sphere.o runtpe=sphere.r\n        srctp=sphere.s\n\n'

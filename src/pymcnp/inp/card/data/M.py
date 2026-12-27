@@ -1,3 +1,5 @@
+__lazy_modules__ = ['molmass']
+
 import typing
 
 import molmass
